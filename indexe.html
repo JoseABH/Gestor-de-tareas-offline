@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="orb orb-left"></div>
+  <div class="orb orb-right"></div>
+
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Task Hub v2</p>
+      <h1>Gestor de Tareas Inteligente</h1>
+      <p class="subtitle">Flujo offline-first con LocalStorage, SessionStorage e IndexedDB</p>
+    </div>
+    <button id="toggleTheme" class="btn btn-ghost" type="button">Cambiar tema</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-form">
+      <h2>Nueva tarea</h2>
+      <form id="taskForm" autocomplete="off">
+        <label for="taskInput">Nombre de la tarea</label>
+        <input type="text" id="taskInput" placeholder="Escribe una tarea relevante..." maxlength="120" />
+        <div class="form-actions">
+          <small id="draftStatus" class="hint">Sin borrador activo</small>
+          <button class="btn btn-primary" type="submit">Agregar tarea</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel panel-tasks">
+      <div class="panel-head">
+        <h2>Mis tareas</h2>
+        <span id="taskCounter" class="badge">0 tareas</span>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty">No hay tareas. Agrega la primera para comenzar.</p>
+    </section>
+
+    <section class="panel panel-storage">
+      <h2>Estado de almacenamiento</h2>
+      <div class="storage-grid">
+        <article class="storage-card">
+          <h3>LocalStorage</h3>
+          <p>Tema visual persistente</p>
+          <strong id="themeState">light</strong>
+        </article>
+        <article class="storage-card">
+          <h3>SessionStorage</h3>
+          <p>Borrador de formulario</p>
+          <strong id="sessionState">Vacío</strong>
+        </article>
+        <article class="storage-card">
+          <h3>IndexedDB</h3>
+          <p>Base de datos de tareas</p>
+          <strong id="dbState">0 registros</strong>
+        </article>
+      </div>
+      <p id="syncInfo" class="sync">Sincronización: pendiente</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
